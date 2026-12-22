@@ -70,7 +70,7 @@ jobs:
           sed -i "s|image: .*|image: ${{ steps.build-image.outputs.image }}|g" k8s/deployment.yaml
 
           # Комітимо та пушимо зміни назад у репозиторій
-          git add .
+          git add k8s/deployment.yaml
           git commit -m "Update image tag to ${{ github.sha }}"
           git pull --rebase origin main
           git push origin main
